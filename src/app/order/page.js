@@ -7,7 +7,7 @@ import Link from 'next/link';
 // =========================================================================
 // PENGATURAN NOMOR WHATSAPP ADMIN (Awali dengan 62, tanpa + atau spasi)
 // =========================================================================
-const ADMIN_WA = '6281234567890';
+const ADMIN_WA = '6281546038288';
 
 const PAKET_LAYANAN = [
   {

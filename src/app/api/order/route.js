@@ -172,7 +172,7 @@ export async function POST(request) {
 
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_CHAT_ID;
-    const emailUser = process.env.EMAIL_USER;
+    const emailUser = process.env.EMAIL_NAME || process.env.EMAIL_USER;
     const emailPass = process.env.EMAIL_PASS?.replace(/\s+/g, '');
 
     if (!token || !chatId) {
@@ -241,18 +241,18 @@ export async function POST(request) {
 <code>#${escapeHtml(orderId)}</code> • <i>${waktuOrder} WIB</i>
 ━━━━━━━━━━━━━━━━━━━━━━
 <b>DATA PEMESAN</b>
-• <b>Nama:</b> ${escapeHtml(nama)}
-• <b>WhatsApp:</b> <a href="https://wa.me/${waClean}">${escapeHtml(whatsapp)}</a>
-• <b>Invoice Email:</b> ${emailStatus}
+- <b>Nama:</b> ${escapeHtml(nama)}
+- <b>WhatsApp:</b> <a href="https://wa.me/${waClean}">${escapeHtml(whatsapp)}</a>
+- <b>Invoice Email:</b> ${emailStatus}
 
 <b>RINCIAN LAYANAN</b>
-• <b>Paket Utama:</b> ${escapeHtml(paket)}
-• <b>Fitur Tambahan:</b>
+- <b>Paket Utama:</b> ${escapeHtml(paket)}
+- <b>Fitur Tambahan:</b>
 ${listAddons}
 
 <b>PEMBAYARAN</b>
-• <b>Voucher:</b> ${kodePromo ? `${escapeHtml(kodePromo)} (-${formatRupiah(diskon)})` : '-'}
-• <b>Total Estimasi:</b> <b>${formatRupiah(totalHarga)}</b>
+- <b>Voucher:</b> ${kodePromo ? `${escapeHtml(kodePromo)} (-${formatRupiah(diskon)})` : '-'}
+- <b>Total Estimasi:</b> <b>${formatRupiah(totalHarga)}</b>
 
 <b>CATATAN KLIEN</b>
 <i>"${escapeHtml(catatan || 'Tidak ada catatan khusus')}"</i>
