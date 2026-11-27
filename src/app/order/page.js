@@ -7,7 +7,7 @@ import Link from 'next/link';
 // =========================================================================
 // PENGATURAN NOMOR WHATSAPP ADMIN (Awali dengan 62, tanpa + atau spasi)
 // =========================================================================
-const ADMIN_WA = '628562050204';
+const ADMIN_WA = '6281234567890';
 
 const PAKET_LAYANAN = [
   {
@@ -156,6 +156,7 @@ function OrderFormContent() {
           orderId,
           nama,
           whatsapp,
+          email,
           paket: paketAktif.nama,
           addons: addonsAktif,
           totalHarga: totalAkhir,
@@ -177,17 +178,17 @@ function OrderFormContent() {
     );
 
     return (
-      <main className="min-h-[calc(100vh-5rem)] bg-[#11221B] text-[#F6F3EB] flex items-center justify-center p-6">
+      <main className="min-h-[calc(100vh-4rem)] bg-[#11221B] text-[#F6F3EB] flex items-center justify-center p-6">
         <div className="w-full max-w-lg bg-[#F6F3EB] text-[#11221B] border-2 border-[#11221B] shadow-[8px_8px_0px_#C8553D] p-8 md:p-10">
           <div className="inline-block bg-[#D8E2DC] text-[#11221B] font-code text-xs font-semibold px-3 py-1 mb-4 uppercase tracking-wider">
-            Order Terkirim • #{completedOrder.orderId}
+            Order & Invoice Terkirim • #{completedOrder.orderId}
           </div>
 
           <h1 className="font-editorial text-3xl md:text-4xl font-semibold tracking-tight mb-3">
             Pesananmu sudah mendarat di meja kami.
           </h1>
           <p className="text-sm text-[#11221B]/75 leading-relaxed mb-6">
-            Notifikasi beserta rincian proyek telah langsung dikirimkan ke Telegram admin. Lanjutkan konfirmasi via WhatsApp agar diskusi bisa segera dimulai.
+            Salinan resmi invoice telah dikirim ke <strong>{completedOrder.email}</strong> dan notifikasi langsung masuk ke Telegram admin. Lanjutkan konfirmasi via WhatsApp agar diskusi segera dimulai.
           </p>
 
           <div className="bg-[#EDE8DC] border border-[#11221B]/20 p-5 mb-6 space-y-2.5 text-sm">
@@ -198,6 +199,10 @@ function OrderFormContent() {
             <div className="flex justify-between">
               <span className="text-[#11221B]/65">Pemesan</span>
               <span className="font-medium">{completedOrder.nama}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#11221B]/65">Invoice Email</span>
+              <span className="font-code text-xs">{completedOrder.email}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#11221B]/65">Layanan Utama</span>
@@ -236,7 +241,7 @@ function OrderFormContent() {
     <main className="max-w-6xl mx-auto px-6 md:px-10 py-12 md:py-16">
       <div className="mb-10">
         <div className="font-code text-xs uppercase tracking-[0.2em] text-[#C8553D] font-bold mb-2">
-          Formulir Pemesanan // Telegram Sync
+          Formulir Pemesanan // Telegram & Email Invoice
         </div>
         <h1 className="font-editorial text-3xl md:text-5xl font-normal tracking-tight">
           Konfigurasi & Kirim Pesanan
@@ -389,11 +394,12 @@ function OrderFormContent() {
 
               <div>
                 <label className="block font-code text-xs uppercase tracking-wider mb-1.5">
-                  Alamat Email (Opsional)
+                  Alamat Email (Untuk Pengiriman Invoice) *
                 </label>
                 <input
                   type="email"
-                  placeholder="nama@domain.com"
+                  required
+                  placeholder="nama@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full bg-white border border-[#11221B]/30 px-4 py-3 text-sm focus:outline-none focus:border-[#C8553D]"
@@ -417,7 +423,7 @@ function OrderFormContent() {
         </div>
 
         {/* KOLOM KANAN: RINGKASAN STRUK & TOMBOL KIRIM */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-28 bg-[#11221B] text-[#F6F3EB] p-7 border-2 border-[#11221B] shadow-[6px_6px_0px_#C8553D] space-y-5">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-[#11221B] text-[#F6F3EB] p-7 border-2 border-[#11221B] shadow-[6px_6px_0px_#C8553D] space-y-5">
           <div className="flex items-center justify-between border-b border-dashed border-[#F6F3EB]/20 pb-3.5">
             <span className="font-code text-xs uppercase tracking-wider text-[#D8E2DC]">
               Ringkasan Estimasi
@@ -492,7 +498,7 @@ function OrderFormContent() {
             className="w-full bg-[#C8553D] hover:bg-[#b24730] disabled:opacity-50 text-[#F6F3EB] font-semibold text-sm py-4 px-6 transition cursor-pointer"
           >
             {loading
-              ? 'Mengirim ke Telegram...'
+              ? 'Mengirim Order & Invoice...'
               : `Kirim Pesanan (${formatRupiah(totalAkhir)}) →`}
           </button>
         </aside>
